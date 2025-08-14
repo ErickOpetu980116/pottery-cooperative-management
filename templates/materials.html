@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Materials</h2>
+
+<form method="POST" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <input type="text" class="form-control" name="name" placeholder="Material Name" required>
+    </div>
+    <div class="col-md-3">
+        <input type="text" class="form-control" name="supplier" placeholder="Supplier" required>
+    </div>
+    <div class="col-md-2">
+        <input type="number" class="form-control" name="quantity" placeholder="Quantity" min="0" required>
+    </div>
+    <div class="col-md-2">
+        <input type="number" class="form-control" step="0.01" name="cost" placeholder="Cost per Unit" min="0" required>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Add Material</button>
+    </div>
+</form>
+
+<form method="GET" class="d-flex mb-4">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search material..." class="form-control me-2">
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Material</th>
+            <th>Supplier</th>
+            <th>Quantity</th>
+            <th>Cost/Unit</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for name, mat in materials.items() %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ mat.supplier }}</td>
+            <td>{{ mat.quantity }}</td>
+            <td>{{ mat.cost_per_unit }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('update_material', name=name) }}" class="d-inline">
+                    <input type="number" name="change" placeholder="±Qty" required class="form-control form-control-sm d-inline w-50">
+                    <button type="submit" class="btn btn-sm btn-warning">Update</button>
+                </form>
+                <form method="POST" action="{{ url_for('delete_material', name=name) }}" class="d-inline" onsubmit="return confirm('Delete this material?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">No materials found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

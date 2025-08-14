@@ -1,0 +1,12 @@
+{
+  "Jug": {
+    "supplier": "Pottery Supermarket",
+    "quantity": 7,
+    "cost_per_unit": 5.7
+  },
+  "Stoneware": {
+    "supplier": "Stoneware Stores",
+    "quantity": 6,
+    "cost_per_unit": 0.14
+  }
+}
